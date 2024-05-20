@@ -19,19 +19,12 @@ echo 'export PATH=$PATH:$HOME/.dotnet' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-Additional tools:
-```bash
-apt install git
-```
-
-After that:
-```bash
-git config --global user.name "Ben Ferdinandus"
-git config --global user.email "2flyfish@gmail.com"
-```
+# Configure remote debugging in Rider
+https://www.jetbrains.com/help/rider/SSH_Remote_Debugging.html#configure-connection-to-remote-machine
 
 # Create systemd for dotnet app
 https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/linux-nginx?view=aspnetcore-8.0&tabs=linux-ubuntu
+
 https://tecadmin.net/create-systemd-service-for-dotnet-application-on-linux/
 
 # Bonjour service (ook wel zeroconf of mDns)
