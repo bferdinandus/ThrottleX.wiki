@@ -30,6 +30,9 @@ git config --global user.name "Ben Ferdinandus"
 git config --global user.email "2flyfish@gmail.com"
 ```
 
+# Create systemd for dotnet app
+https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/linux-nginx?view=aspnetcore-8.0&tabs=linux-ubuntu
+https://tecadmin.net/create-systemd-service-for-dotnet-application-on-linux/
 
 # Bonjour service (ook wel zeroconf of mDns)
 https://stackoverflow.com/questions/51287349/advertise-with-servicediscovery-dnssd-discover-with-bonjour
