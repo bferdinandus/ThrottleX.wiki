@@ -37,3 +37,4 @@ High performance .Net assembly for dissecting and constructing network packets s
 
 # Nice to have
 - Have the app published as a self contained package. No need to manage dotnet on the rpi.
+- 7 Inch Touchscreen Hdmi-Compatibel Scherm Voor Rpi 4b https://nl.aliexpress.com/item/1005001485174459.html
