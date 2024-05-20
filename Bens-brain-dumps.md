@@ -35,3 +35,5 @@ https://github.com/Microsoft/Windows-appsample-networkhelper/blob/7ac7f7a04cd414
 # Handy?
 High performance .Net assembly for dissecting and constructing network packets such as ethernet, ip, tcp, udp etc. https://github.com/dotpcap/packetnet 
 
+# Nice to have
+- Have the app published as a self contained package. No need to manage dotnet on the rpi.
