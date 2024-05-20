@@ -39,3 +39,6 @@ https://stackoverflow.com/questions/51287349/advertise-with-servicediscovery-dns
 
 https://github.com/Microsoft/Windows-appsample-networkhelper/blob/7ac7f7a04cd4143302c9bb86fd482e633e6fd882/NetworkHelper/DnssdManager.cs#L100
 
+# Handy?
+High performance .Net assembly for dissecting and constructing network packets such as ethernet, ip, tcp, udp etc. https://github.com/dotpcap/packetnet 
+
