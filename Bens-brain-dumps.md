@@ -30,3 +30,7 @@ git config --global user.name "Ben Ferdinandus"
 git config --global user.email "2flyfish@gmail.com"
 ```
 
+
+# Bonjour service (ook wel zeroconf of mDns)
+https://stackoverflow.com/questions/51287349/advertise-with-servicediscovery-dnssd-discover-with-bonjour
+https://github.com/Microsoft/Windows-appsample-networkhelper/blob/7ac7f7a04cd4143302c9bb86fd482e633e6fd882/NetworkHelper/DnssdManager.cs#L100
