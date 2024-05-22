@@ -30,7 +30,7 @@
 
 ```mermaid
 graph TD;
-    fred{wiFRED} <-wiThrottle.-> server[wiThrottle<br>server]
+    fred{wiFRED} <-. wiThrottle .-> server[wiThrottle<br>server]
     subgraph Software
         server --> table[loco table]
         table <-LbServer-> ln1[LN connection 1]
@@ -40,8 +40,8 @@ graph TD;
         ln1 --> web
         ln2 --> web
     end
-    web -.http-> handy(mobile phone)
-    web -.http-> laptop(Laptop)
+    web -. http -> handy(mobile phone)
+    web -. http -> laptop(Laptop)
     ln1 <-LocoNet-> dcc1(command station 1)
     ln2 <-LocoNet-> dcc2(command station 2)
 ```
