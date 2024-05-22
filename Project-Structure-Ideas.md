@@ -40,10 +40,10 @@ graph TD;
         ln1 --> web
         ln2 --> web
     end
-    ln1 <--> dcc1(command station 1)
-    ln2 <--> dcc2(command station 2)
     web -.-> handy(mobile phone)
     web -.-> laptop(Laptop)
+    ln1 <--> dcc1(command station 1)
+    ln2 <--> dcc2(command station 2)
 ```
 
 
