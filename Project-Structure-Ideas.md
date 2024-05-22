@@ -30,7 +30,7 @@
 
 ```mermaid
 graph TD;
-    {wiFRED} <-.-> server[wiThrottle<br>server]
+    fred{wiFRED} <-.-> server[wiThrottle<br>server]
     subgraph Software
         server --> table[address<br>table]
         table <--> ln1[LocoNet 1]
@@ -43,7 +43,7 @@ graph TD;
     ln1 <--> dcc1(command station 1)
     ln2 <--> dcc2(command station 2)
     web -.-> handy(mobile phone)
-    web -.-> (Laptop)
+    web -.-> laptop(Laptop)
 ```
 
 
