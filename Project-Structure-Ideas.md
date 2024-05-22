@@ -33,8 +33,8 @@ graph TD;
     fred{wiFRED} <-. wiThrottle .-> server[wiThrottle<br>server]
     subgraph Software
         server --> table[loco table]
-        table <-LbServer-> ln1[LN connection 1]
-        table <-LbServer-> ln2[LN connection 2]
+        table <-- LbServer --> ln1[LN connection 1]
+        table <- LbServer -> ln2[LN connection 2]
         server --> web[embedded<br>web server]
         table --> web
         ln1 --> web
