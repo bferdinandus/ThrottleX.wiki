@@ -20,17 +20,20 @@ source ~/.bashrc
 ```
 
 # Configure remote debugging in Rider
-https://www.jetbrains.com/help/rider/SSH_Remote_Debugging.html#configure-connection-to-remote-machine
+- https://www.jetbrains.com/help/rider/SSH_Remote_Debugging.html#configure-connection-to-remote-machine
+
+# Build background worker service (and startup as systemD)
+- https://stackoverflow.com/questions/58274763/hosting-web-api-in-net-core-worker-service-cannot-reference-iwebhostenvironme
+- https://code-maze.com/aspnetcore-running-applications-as-linux-service/
+- https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/hosted-services?view=aspnetcore-8.0&tabs=visual-studio
 
 # Create systemd for dotnet app
-https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/linux-nginx?view=aspnetcore-8.0&tabs=linux-ubuntu
-
-https://tecadmin.net/create-systemd-service-for-dotnet-application-on-linux/
+- https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/linux-nginx?view=aspnetcore-8.0&tabs=linux-ubuntu
+- https://tecadmin.net/create-systemd-service-for-dotnet-application-on-linux/
 
 # Bonjour service (ook wel zeroconf of mDns)
-https://stackoverflow.com/questions/51287349/advertise-with-servicediscovery-dnssd-discover-with-bonjour
-
-https://github.com/Microsoft/Windows-appsample-networkhelper/blob/7ac7f7a04cd4143302c9bb86fd482e633e6fd882/NetworkHelper/DnssdManager.cs#L100
+- https://stackoverflow.com/questions/51287349/advertise-with-servicediscovery-dnssd-discover-with-bonjour
+- https://github.com/Microsoft/Windows-appsample-networkhelper/blob/7ac7f7a04cd4143302c9bb86fd482e633e6fd882/NetworkHelper/DnssdManager.cs#L100
 
 # Handy?
 High performance .Net assembly for dissecting and constructing network packets such as ethernet, ip, tcp, udp etc. https://github.com/dotpcap/packetnet 
