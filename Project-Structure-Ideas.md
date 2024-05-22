@@ -42,8 +42,8 @@ graph TD;
     end
     web -. http .-> handy(mobile phone)
     web -. http .-> laptop(Laptop)
-    ln1 <-LocoNet-> dcc1(command station 1)
-    ln2 <-LocoNet-> dcc2(command station 2)
+    ln1 <-- LocoNet --> dcc1(command station 1)
+    ln2 <-- LocoNet --> dcc2(command station 2)
 ```
 
 
