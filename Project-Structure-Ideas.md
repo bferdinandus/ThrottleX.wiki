@@ -2,13 +2,13 @@
 
 **Hardware**: Yea, I think RasPi 4 should be our reference. I don't see a reason why this won't work an a RasPi 2, though. If 1MB RAM is enough, that's a plus but not a hard requirement.
 
-**Interface**: Well, this kind of application was the trigger to develop PiLocoBuffer. If you guys need an interface board, I have bought myself 20 this second round, so I can supply you if you want. But I would very much prefer to use LoconetOverTcp as an abstraction between our software and the interface. For one LbServer as LoconetOverTcp server already is there and runs well Pi, but also because it enables to connect a LocoNet monitor as second client to LbServer for debugging.
+**Interface**: Well, this kind of application was the trigger to develop PiLocoBuffer. I would very much prefer to use LoconetOverTcp as an abstraction between our software and the interface. LbServer as LoconetOverTcp server already is there and runs well Pi, also it enables to connect a LocoNet monitor as second client to LbServer for debugging.
 
 **Command-Station**: I don't currently see a need to support anything that is not connected via LocoNet. But everything that is common inside FREMO should work (MiniBox, Digitrax, Uhlenbrock, ...). I don't think we need more than the 120 locomotive slots that the openly documented LocoNet supports. So, we may ignore the vendor specific extensions. Higher functions might be a very special topic, though.
 
-**wiFRED**: yes, that should be our primary focus. But anything that talks the same protocol (wiThrottle protocol) should work.
+**wiFRED**: That should be our primary focus. But anything that talks the same protocol (wiThrottle protocol) should work.
 
-**Configuration**: host/port of LocoNet clients and port of wiThrottle server, maybe loco-to-command-station mapping. I think we don't need any persisted state. Only if we let the user change the above mapping we might want to persist that. Otherwise a restart should give a clean state. LbServer is started automatically by systemd. I expect soing similar with our software.
+**Configuration**: Host/port of LocoNet clients and port of wiThrottle server, maybe loco-to-command-station mapping. I think we don't need any persisted state. Only if we let the user change the above mapping we might want to persist that. Otherwise a restart should give a clean state. LbServer is started automatically by systemd. I expect doing similar with our software.
 
 
 # Building blocks of the software
@@ -17,9 +17,10 @@
 
 2) LocoNet connections - we need at minimum one instance. For multiple command stations we might want more instances. This is the tricky and not yet thought through part. The number of instances is configuration and does not change at runtime. At a certain point we might want to decide if we have a hard upper limit like "4" to make our lives easier in the implementation, see below.
 
-3) Loco table - one loco means one address with asociated speed that is controlled by exactly one wiThrottle connection and can send updates to a set of command stations.
+3) Loco table - one loco means one address with associated speed that is controlled by exactly one wiThrottle connection and can send updates to a set of command stations.
 
 4) Embedded WebServer - mostly read only for observability. Use cases:
+
    a) Life check and performance monitoring. Something goes wrong and we want to know the oppinion of our software if it knows of a problem like broken connections or high load on CPU or wiThrottle server or LocoNets
    b) Debugging of our software.
    c) Confidence - just to have the good feeling that we know what is going on. JMRI does stuff that I don't understand. That feels like "not under control"
