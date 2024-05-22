@@ -28,6 +28,25 @@
    * Confidence - just to have the good feeling that we know what is going on. JMRI does stuff that I don't understand. That feels like "not under control"
 
 
+```mermaid
+graph TD;
+    {wiFRED} <-.-> server[wiThrottle<br>server]
+    subgraph Software
+        server --> table[address<br>table]
+        table <--> ln1[LocoNet 1]
+        table <--> ln2[LocoNet 2]
+        server --> web[embedded<br>web server]
+        table --> web
+        ln1 --> web
+        ln2 --> web
+    end
+    ln1 <--> dcc1(command station 1)
+    ln2 <--> dcc2(command station 2)
+    web -.-> handy(mobile phone)
+    web -.-> (Laptop)
+```
+
+
 # Details about building blocks:
 
 ## wiThrottle server
