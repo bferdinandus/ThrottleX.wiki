@@ -2,18 +2,18 @@
 
 This page is a collection of strategies that I heart people talk about. More ideas are welcome!
 
-## Current strategy
+# Current strategy
 
 Currently what we do when we have two command stations is that we have three PIs each running their own JMRI and each living in their own WiFi. The wiFRED must know by configuration which of the three WiFi to connect to. Inside that WiFi network they find only one wiThrottle server that is connected to one LocoNet. That one LocoNet is connected to one of the two command stations directly or to the LocoNetGateway that takes over the job of copying loco control to both command stations. So you choose which (or both) command stations your loco runs on by configuring the right WiFi in your wiFRED.
 This is a workable solution, but it sucks a bit and abuses the LoconetGateway.
 
 I subset of this idea is to only have a single PI and WLAN that is connected to the LoconetGateway. That way all wiFRED controlled locos use bandwidth on both command stations all the time.
 
-## Static(?) mapping of locos to command station
+# Static(?) mapping of locos to command station
 
 For the user this is similar as what is written above, but the work flow is different. We still have to choose which command station (or both) a loco shall run on, but instead of configuring the respective WiFi network in the wiFRED the configuration could be in our software. Our software decides from the address to which command station(s) speed updates are sent. This mapping could be static in a configuration file or manipulable over a web interface of our software. This still means we are restricting many locos to a single command station and send speed updates for other locos to both command stations all the time, but we only have to set up a single WiFi network and we don't abuse LoconetGateway to do the broadcasting of speed updates to both command stations.
 
-## wiFRED switch selects command station
+# wiFRED switch selects command station
 
 The wiFRED has four slide switches that are intended to individually switch on and off the control of a subset of four locos that are configured in that wiFRED. This is intended for multi traction. 
 
@@ -21,11 +21,11 @@ These switches could be redefined to select to which command stations the speed 
 
 This feels like a step back from the current workflow that even works with mostly ignorant users, because the LoconetGateway does all the job, if a wired FRED(I) is plugged in. But it is a concept that works without newly designed hardware.
 
-## Automatic detection
+# Automatic detection
 
 For wired FRED(I)s we use the LoconetGateway to detect that a FRED(I) is plugged in vicinity of the switched track between command stations. Now the LoconetGateway can start to send speed updates to both command stations. If we could detect automatically which loco address enters the switched tracks, we could automatically start to send speed updates to both command stations. One way would be to read out the address of the decoder via RailCom. Unfortunately only a subset of newer decoders support this feature. Rendering all locos with older decoders unavailable for this system. We will see a lot of trains uncontrollable in the switched track, because the loco owner did not care, the yard operator did not know and the train driver should not have to know that this one loco did not support RailCom. Unpleasant...
 
-## User operation on changing command station
+# User operation on changing command station
 
 The user could help the system to know that a loco approaches the switched track between command stations. Ideas are:
 
