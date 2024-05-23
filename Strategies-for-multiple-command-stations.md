@@ -25,11 +25,18 @@ This feels like a step back from the current workflow that even works with mostl
 
 For wired FRED(I)s we use the LoconetGateway to detect that a FRED(I) is plugged in vicinity of the switched track between command stations. Now the LoconetGateway can start to send speed updates to both command stations. If we could detect automatically which loco address enters the switched tracks, we could automatically start to send speed updates to both command stations. One way would be to read out the address of the decoder via RailCom. Unfortunately only a subset of newer decoders support this feature. Rendering all locos with older decoders unavailable for this system. We will see a lot of trains uncontrollable in the switched track, because the loco owner did not care, the yard operator did not know and the train driver should not have to know that this one loco did not support RailCom. Unpleasant...
 
+# Using the train number
+
+If a train describer system (ZN800) is in use on the track between command stations, the transition of a train could be detected automatically.
+But this only works if we have a data base that knows which time table train number is operated by which loco address in the current session.
+This is fragile, because locos might change on short notice (loco dirty, ...), also trains that are not in the schedule might be a problem.
+
 # User operation on changing command station
 
 The user could help the system to know that a loco approaches the switched track between command stations. Ideas are:
 
 * QR code on the wiFRED, reader on the entrance of the switched track, user has to hold the wiFRED in front of the reader
+* RFID tag on the wiFRED, reader on the entrance of the switched track, user has to hold the wiFRED near the reader
 * USB wire hanging off the module near the entrance of the switched track, user has to plug it in for a moment
 
 That would let the system know which wiFRED controls locos that enter the switched track. We would need a time out to decide when the loco leaves the switched track to stop sending to the command station that the locos came from.
