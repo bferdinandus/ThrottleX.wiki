@@ -9,6 +9,10 @@ This is a workable solution, but it sucks a bit and abuses the LoconetGateway.
 
 I subset of this idea is to only have a single PI and WLAN that is connected to the LoconetGateway. That way all wiFRED controlled locos use bandwidth on both command stations all the time.
 
+## Static(?) mapping of locos to command station
+
+For the user this is similar as what is written above, but the work flow is different. We still have to choose which command station (or both) a loco shall run on, but instead of configuring the respective WiFi network in the wiFRED the configuration could be in our software. Our software decides from the address to which command station(s) speed updates are sent. This mapping could be static in a configuration file or manipulable over a web interface of our software. This still means we are restricting many locos to a single command station and send speed updates for other locos to both command stations all the time, but we only have to set up a single WiFi network and we don't abuse LoconetGateway to do the broadcasting of speed updates to both command stations.
+
 ## wiFRED switch selects command station
 
 The wiFRED has four slide switches that are intended to individually switch on and off the control of a subset of four locos that are configured in that wiFRED. This is intended for multi traction. 
