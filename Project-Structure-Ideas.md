@@ -53,9 +53,7 @@ graph TD;
 
 wiThrottle is a protocol defined on the [JMRI protocol](https://www.jmri.org/help/en/package/jmri/jmrit/withrottle/Protocol.shtml) - 
 I think it was invented in the JMRI context. Need to support Bonjour so that the wiFRED can find the single server per network automagically.
-
-I am 99% sure that we will only ever want one instance per software. Currently what we do when we have two command stations is that we have three PIs each running their own JMRI and each living in their on WiFi. The wiFRED must know by configuration which of the three WiFi to connect to. Inside that WiFi network they find only one wiThrottle server that is connected to one LocoNet. That one LocoNet is connected to one of the two command stations directly or to the LocoNetGateway that takes over the job of copying loco control to both command stations. So you choose which (or both) command stations your loco runs on by configuring the right WiFi in your wiFRED.
-This is a workable solution, but it sucks a bit and abuses the LoconetGateway.
+I am 99% sure that we will only ever want one instance per software.
 
 For the far future: having our own software here enables us to consider an additional but different protocol talking to wiFREDs. I am not 100% sure that a TCP based protocol is really the best solution here. But wiThrottle protocol is well established in FREMO, so let's certainly start with this.
 
