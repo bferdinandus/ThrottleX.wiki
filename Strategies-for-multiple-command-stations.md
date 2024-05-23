@@ -23,7 +23,10 @@ This feels like a step back from the current workflow that even works with mostl
 
 # Automatic detection
 
-For wired FRED(I)s we use the LoconetGateway to detect that a FRED(I) is plugged in vicinity of the switched track between command stations. Now the LoconetGateway can start to send speed updates to both command stations. If we could detect automatically which loco address enters the switched tracks, we could automatically start to send speed updates to both command stations. One way would be to read out the address of the decoder via RailCom. Unfortunately only a subset of newer decoders support this feature. Rendering all locos with older decoders unavailable for this system. We will see a lot of trains uncontrollable in the switched track, because the loco owner did not care, the yard operator did not know and the train driver should not have to know that this one loco did not support RailCom. Unpleasant...
+For wired FRED(I)s we use the LoconetGateway to detect that a FRED(I) is plugged in vicinity of the switched track between command stations. Now the LoconetGateway can start to send speed updates to both command stations. If we could detect automatically which loco address enters the switched track, we could automatically start to send speed updates to both command stations. Ideas how to recognize the loco automatically:
+
+* One way would be to read out the address of the decoder via RailCom. Unfortunately only a subset of newer decoders support this feature. Rendering all locos with older decoders unavailable for this system. We will see a lot of trains uncontrollable in the switched track, because the loco owner did not care, the yard operator did not know and the train driver should not have to know that this one loco did not support RailCom. Unpleasant...
+* The loco could be equipped with an RFID tag. Good news is that we can do this ad-hoc. Bad news is we need to put the mapping from RFID to loco into a database so that the system knows which loco address is travelling there.
 
 # Using the train number
 
