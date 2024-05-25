@@ -22,6 +22,8 @@ source ~/.bashrc
 # Configure remote debugging in Rider
 - https://www.jetbrains.com/help/rider/SSH_Remote_Debugging.html#configure-connection-to-remote-machine
 
+We need to figure out how this would work with vsCode or Vistual Studio 2024 Community edition
+
 # Build background worker service (and startup as systemD)
 - https://stackoverflow.com/questions/58274763/hosting-web-api-in-net-core-worker-service-cannot-reference-iwebhostenvironme
 - https://code-maze.com/aspnetcore-running-applications-as-linux-service/
@@ -34,6 +36,9 @@ source ~/.bashrc
 # Bonjour service (ook wel zeroconf of mDns)
 - https://stackoverflow.com/questions/51287349/advertise-with-servicediscovery-dnssd-discover-with-bonjour
 - https://github.com/Microsoft/Windows-appsample-networkhelper/blob/7ac7f7a04cd4143302c9bb86fd482e633e6fd882/NetworkHelper/DnssdManager.cs#L100
+
+# WiThrottle Protocol
+- https://www.jmri.org/help/en/package/jmri/jmrit/withrottle/Protocol.shtml
 
 # Handy?
 High performance .Net assembly for dissecting and constructing network packets such as ethernet, ip, tcp, udp etc. https://github.com/dotpcap/packetnet 
