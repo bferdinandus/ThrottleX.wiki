@@ -26,7 +26,7 @@ We need to figure out how this would work with vsCode or Vistual Studio 2024 Com
 
 # Visual Studio 2022 community
 ## Publish solution to RPi
-I have made a Publish profile that publishes the solution to a local folder. Then calls scp to copy the files over to the pi. To be able to do that you have to configure private-public key access to the Pi
+I have made a Publish profile that publishes the solution to a local folder. Then calls scp to copy the files over to the pi. To be able to do that you have to configure private-public key access to the Pi (I used instructions from this page https://stackoverflow.com/a/47675173 and this page https://www.digitalocean.com/community/tutorials/how-to-configure-ssh-key-based-authentication-on-a-linux-server)
 
 - on your develop machine generate a new ssh-key and don't enter a passphrase
 
