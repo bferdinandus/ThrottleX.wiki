@@ -18,11 +18,31 @@ echo 'export DOTNET_ROOT=$HOME/.dotnet' >> ~/.bashrc
 echo 'export PATH=$PATH:$HOME/.dotnet' >> ~/.bashrc 
 source ~/.bashrc
 ```
-
-# Configure remote debugging in Rider
+# Rider
+## Configure remote debugging in Rider
 - https://www.jetbrains.com/help/rider/SSH_Remote_Debugging.html#configure-connection-to-remote-machine
 
 We need to figure out how this would work with vsCode or Vistual Studio 2024 Community edition
+
+# Visual Studio 2022 community
+## Publish solution to RPi
+I have made a Publish profile that publishes the solution to a local folder. Then calls scp to copy the files over to the pi. To be able to do that you have to configure private-public key access to the Pi
+
+- on your develop machine generate a new ssh-key and don't enter a passphrase
+
+  `ssh-keygen`
+- Then copy the generated public file to the Pi
+
+  `scp ~\.ssh\id_rsa.pub throttle-x.local:~/`
+- Then log on to the Pi and execute the following commands (check if the folder ~\.ssh exists, if so skip the first step)
+  ```bash
+  mkdir .ssh
+  cat id_rsa.pub >> .ssh/authorized_keys && rm id_rsa.pub
+  ```
+Now you should be able to connect ssh from your develop machine to the pi without entering any passphrase/password info\
+
+Then in Visual Studio click the menu Build, then Publish ThrottleX.Core, and click publish. This process will build the project and copy the files to the Pi
+
 
 # Build background worker service (and startup as systemD)
 - https://stackoverflow.com/questions/58274763/hosting-web-api-in-net-core-worker-service-cannot-reference-iwebhostenvironme
