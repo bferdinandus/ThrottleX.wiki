@@ -43,6 +43,8 @@ Now you should be able to connect ssh from your develop machine to the pi withou
 
 Then in Visual Studio click the menu Build, then Publish ThrottleX.Core, and click publish. This process will build the project and copy the files to the Pi
 
+## Remote debug over ssh
+TODO: figure out how...? Maybe use this extension... https://marketplace.visualstudio.com/items?itemName=SuessLabs.VSLinuxDebugger
 
 # Build background worker service (and startup as systemD)
 - https://stackoverflow.com/questions/58274763/hosting-web-api-in-net-core-worker-service-cannot-reference-iwebhostenvironme
