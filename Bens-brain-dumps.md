@@ -46,6 +46,13 @@ Then in Visual Studio click the menu Build, then Publish ThrottleX.Core, and cli
 ## Remote debug over ssh
 TODO: figure out how...? Maybe use this extension... https://marketplace.visualstudio.com/items?itemName=SuessLabs.VSLinuxDebugger
 
+# Run the app
+When the project has been published to the Pi log on to the pi and then run
+```bash
+cd ThrottleX
+bash start-throttle-x.sh
+```
+
 # Build background worker service (and startup as systemD)
 - https://stackoverflow.com/questions/58274763/hosting-web-api-in-net-core-worker-service-cannot-reference-iwebhostenvironme
 - https://code-maze.com/aspnetcore-running-applications-as-linux-service/
