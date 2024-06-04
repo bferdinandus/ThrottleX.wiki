@@ -44,7 +44,11 @@ Now you should be able to connect ssh from your develop machine to the pi withou
 Then in Visual Studio click the menu Build, then Publish ThrottleX.Core, and click publish. This process will build the project and copy the files to the Pi
 
 ## Remote debug over ssh
-TODO: figure out how...? Maybe use this extension... https://marketplace.visualstudio.com/items?itemName=SuessLabs.VSLinuxDebugger
+TODO: figure out how... 
+
+~~Maybe use this extension... https://marketplace.visualstudio.com/items?itemName=SuessLabs.VSLinuxDebugger~~
+https://learn.microsoft.com/en-us/dotnet/iot/deployment
+https://learn.microsoft.com/en-us/dotnet/iot/debugging?tabs=self-contained&pivots=vscode
 
 # Run the app
 When the project has been published to the Pi log on to the pi and then run
