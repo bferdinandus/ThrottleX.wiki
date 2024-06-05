@@ -47,7 +47,9 @@ Then in Visual Studio click the menu Build, then Publish ThrottleX.Core, and cli
 TODO: figure out how... 
 
 ~~Maybe use this extension... https://marketplace.visualstudio.com/items?itemName=SuessLabs.VSLinuxDebugger~~
+
 https://learn.microsoft.com/en-us/dotnet/iot/deployment
+
 https://learn.microsoft.com/en-us/dotnet/iot/debugging?tabs=self-contained&pivots=vscode
 
 # Run the app
