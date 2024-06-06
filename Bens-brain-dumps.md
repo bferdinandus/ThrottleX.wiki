@@ -52,6 +52,8 @@ https://learn.microsoft.com/en-us/dotnet/iot/deployment
 
 https://learn.microsoft.com/en-us/dotnet/iot/debugging?tabs=self-contained&pivots=vscode
 
+https://github.com/Microsoft/MIEngine/wiki/Offroad-Debugging-of-.NET-Core-on-Linux---OSX-from-Visual-Studio
+
 # Run the app
 When the project has been published to the Pi log on to the pi and then run
 ```bash
