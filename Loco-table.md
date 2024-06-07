@@ -56,7 +56,6 @@ sequenceDiagram
 	participant throttle as wiThrottle Thread
 	participant row as Loco Table row
 	participant lntx as Loconet Send Thread
-	participant lnrx as Loconet Receive Thread
 	participant loconet as Loconet Command Station
 	Note over row: previously the speed was 41
 	fred->>throttle: speed 42
