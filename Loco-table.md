@@ -9,9 +9,12 @@ In the loco table happens concurrent access from several threads:
 - wiThrottle connection sets updates (speed, dir, functions)
 - On adding an address to this table, each LocoNet connection initializes the current information with the last known state from the respective command stations. Potential soft conflict: multiple command stations might legaly(!) not fully agree how fast a loco goes, but the throttle should override this, anyway. Tricky. LocoNet connection thread polls for updates from throttle.
 - Here is where we have to know which loco sends update to what set of command stations. In the simplest case this is driven by a configured mapping.
+
+# Operations on the table rows
+
 An entry in the loco table has a life cycle that needs to be defined more in depth, visible as a state info over web.
 
-# Creating a new entry
+## Creating a new row
 
 When a wiThrottle client requests control of a loco address, a new row gets created in this table. Content has to be fetched over loconet from the command station. That is done by the thread that polls the loco table for state changes. When the command station delivered the slot data, an answer has to be sent to the wiThrottle client.
 
@@ -34,4 +37,45 @@ sequenceDiagram
 	lntx-->>row: initialize from Loconet
 	row-->>throttle: magic
 	throttle-->>fred: reply
+```
+
+## Deleting a row
+
+I don't know if we really want to do that. I can't think of heavy reasons to do that, but a few reasons to never delete rows while the server is running:
+
+* Iterating gets easier if we can just step to the next without fear that a row gets deleted under our fingers
+* We can display loco addresses that were in use recently but are currently inactive in the web interface
+
+## Speed updates from wiFRED
+
+wiFRED user might turn faster at the poti than we can propagate updates to the command station. In that case only the most recent update is sent:
+
+```mermaid
+sequenceDiagram
+	actor fred as wiFRED
+	participant throttle as wiThrottle Thread
+	participant row as Loco Table row
+	participant lntx as Loconet Send Thread
+	participant lnrx as Loconet Receive Thread
+	participant loconet as Loconet Command Station
+	Note over row: previously the speed was 41
+	fred->>throttle: speed 42
+	throttle->>row: speed 42
+	fred->>throttle: speed 43
+	throttle->>row: speed 43
+	lntx->>row: poll
+	row-->>lntx: wiFRED wants 43
+	Note over row: compare new speed 43 with last sent speed 41 implies we send an update
+	lntx->>loconet: OPC_LOCO_SPD 43
+	lntx->>row: poll
+	row-->>lntx: wiFRED wants 43
+	Note over row: compare new speed 43 with last sent speed 43 means nothing to do
+	fred->>throttle: speed 44
+	throttle->>row: speed 44
+	fred->>throttle: speed 45
+	throttle->>row: speed 45
+	lntx->>row: poll
+	row-->>lntx: wiFRED wants 45
+	Note over row: compare new speed 45 with last sent speed 43 implies we send an update
+	lntx->>loconet: OPC_LOCO_SPD 45
 ```
