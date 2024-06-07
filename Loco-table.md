@@ -73,24 +73,24 @@ sequenceDiagram
 	participant row as Loco Table row
 	participant lntx as Loconet Send Thread
 	participant loconet as Loconet Command Station
-	Note over row: previously the speed was 41
+	Note over lntx: previously the speed was 41
 	fred->>throttle: speed 42
 	throttle->>row: speed 42
 	fred->>throttle: speed 43
 	throttle->>row: speed 43
 	lntx->>row: poll
 	row-->>lntx: wiFRED wants 43
-	Note over row: compare new speed 43 with last sent speed 41 implies we send an update
+	Note over lntx: compare new speed 43 with last sent speed 41 implies we send an update
 	lntx->>loconet: OPC_LOCO_SPD 43
 	lntx->>row: poll
 	row-->>lntx: wiFRED wants 43
-	Note over row: compare new speed 43 with last sent speed 43 means nothing to do
+	Note over lntx: compare new speed 43 with last sent speed 43 means nothing to do
 	fred->>throttle: speed 44
 	throttle->>row: speed 44
 	fred->>throttle: speed 45
 	throttle->>row: speed 45
 	lntx->>row: poll
 	row-->>lntx: wiFRED wants 45
-	Note over row: compare new speed 45 with last sent speed 43 implies we send an update
+	Note over lntx: compare new speed 45 with last sent speed 43 implies we send an update
 	lntx->>loconet: OPC_LOCO_SPD 45
 ```
