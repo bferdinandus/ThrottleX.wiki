@@ -10,9 +10,24 @@ In the loco table happens concurrent access from several threads:
 - On adding an address to this table, each LocoNet connection initializes the current information with the last known state from the respective command stations. Potential soft conflict: multiple command stations might legaly(!) not fully agree how fast a loco goes, but the throttle should override this, anyway. Tricky. LocoNet connection thread polls for updates from throttle.
 - Here is where we have to know which loco sends update to what set of command stations. In the simplest case this is driven by a configured mapping.
 
-# Operations on the table rows
+# Live cycle of a table row
 
 An entry in the loco table has a life cycle that needs to be defined more in depth, visible as a state info over web.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Requesting: wiFRED switched on
+    note: requesting loco from command station
+    Requesting --> Inactive: loco in use
+    Requesting --> Inactive: timeout
+    Requesting --> Operational: got slot data
+    Operational --> Inactive: wiFRED switched off
+    Inactive --> Requesting: same loco requested again
+```
+
+# Operations on the table rows
+
+Interaction of a loco table row with its neighbors.
 
 ## Creating a new row
 
