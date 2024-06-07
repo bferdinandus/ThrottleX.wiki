@@ -17,12 +17,13 @@ An entry in the loco table has a life cycle that needs to be defined more in dep
 ```mermaid
 stateDiagram-v2
     [*] --> Requesting: wiFRED switched on
-    note: requesting loco from command station
+    note left of Requesting: requesting loco from command station
     Requesting --> Inactive: loco in use
     Requesting --> Inactive: timeout
     Requesting --> Operational: got slot data
     Operational --> Inactive: wiFRED switched off
-    Inactive --> Requesting: same loco requested again
+    note left of Operational: now processing speed updates
+    Inactive --> Requesting: wiFRED switched on again
 ```
 
 # Operations on the table rows
