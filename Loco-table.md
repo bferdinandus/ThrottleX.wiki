@@ -19,15 +19,15 @@ When a wiThrottle client requests control of a loco address, a new row gets crea
 sequenceDiagram
 	actor fred as wiFRED
 	participant throttle as wiThrottle Thread
-	participant lnsend as Loconet Send Thread
-	participant lnrx as Loconet Receive Thread
-	participant loconet as Loconet Command Station
 	fred->>throttle: request loco
 	create participant row as Loco Table row
+	participant lntx as Loconet Send Thread
+	participant lnrx as Loconet Receive Thread
+	participant loconet as Loconet Command Station
 	throttle->>row: create row
-	lnsend->>row: poll
-	row-->>lnsend: new row is recognized
-	lnsend->>loconet: OPC_LOCO_ADDR
+	lntx->>row: poll
+	row-->>lntx: new row is recognized
+	lntx->>loconet: OPC_LOCO_ADDR
 	Note over loconet: wiThrottle server requests slot by address
 	loconet-->>lnrx: OPC_SL_RD_DATA
 	lnrx-->>lntx: slot data
