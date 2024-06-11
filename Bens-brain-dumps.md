@@ -77,6 +77,9 @@ bash start-throttle-x.sh
 # WiThrottle Protocol
 - https://www.jmri.org/help/en/package/jmri/jmrit/withrottle/Protocol.shtml
 
+# For the frontend
+https://github.com/hydrostack/hydro/ give the feeling of a single page app without the bulkiness of Blazor.
+
 # Handy?
 High performance .Net assembly for dissecting and constructing network packets such as ethernet, ip, tcp, udp etc. https://github.com/dotpcap/packetnet 
 
