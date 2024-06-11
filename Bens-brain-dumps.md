@@ -62,9 +62,11 @@ bash start-throttle-x.sh
 ```
 
 # Build background worker service (and startup as systemD)
+
 - https://stackoverflow.com/questions/58274763/hosting-web-api-in-net-core-worker-service-cannot-reference-iwebhostenvironme
 - https://code-maze.com/aspnetcore-running-applications-as-linux-service/
 - https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/hosted-services?view=aspnetcore-8.0&tabs=visual-studio
+- https://www.youtube.com/watch?v=XA_3CZmD9y0
 
 # Create systemd for dotnet app
 - https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/linux-nginx?view=aspnetcore-8.0&tabs=linux-ubuntu
