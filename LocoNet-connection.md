@@ -11,12 +11,16 @@ We implement one thread for one connection that connects to the server and recei
 flowchart TD
     Start>Start]-->Connect
     Connect(Establish TCP connection to server)-- Success -->Identify(Find out command station type)
-    Connect-- Failure -->Connect
+    Connect-- Failure -->Wait
+    Wait-- retry after 1s -->Connect
     Identify-->Loco(Request slots for new switched on locos)
     subgraph Operation
-    Loco-->Speed(Propagate new speed and direction from wiFRED to command station)
-    Speed-->Loco
+    Loco-->Speed(Propagate new speed and direction 
+    from wiFRED to command station)
+    Speed-->Repeat(After some time repeat the last 
+        speed to prevent purging)
+    Repeat-->Loco
     end
-    Operation-- Error -->Connect
-    Identify-- Error -->Connect
+    Operation-- Error -->Wait
+    Identify-- Error -->Wait
 ```
