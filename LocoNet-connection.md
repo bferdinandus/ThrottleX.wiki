@@ -13,10 +13,13 @@ flowchart TD
     Connect(Establish TCP connection to server)-- Success -->Identify(Find out command station type)
     Connect-- Failure -->Wait
     Wait-- retry after 1s -->Connect
-    Identify-->Loco(Request slots for new switched on locos)
+    Identify-->Loco(Request slots for
+        new switched on locos)
     subgraph Operation
-    Loco-->Speed(Propagate new speed and direction 
-    from wiFRED to command station)
+    Loco-->Off(Stop and release locos 
+        that are switched off)
+    Off-->Speed(Propagate new speed and direction 
+        from wiFRED to command station)
     Speed-->Repeat(After some time repeat the last 
         speed to prevent purging)
     Repeat-->Loco
@@ -24,3 +27,11 @@ flowchart TD
     Operation-- Error -->Wait
     Identify-- Error -->Wait
 ```
+
+# Send thread
+
+During normal operation a second thread works. It iterates over the [loco table](Loco-table) to find out what to do.
+* When it finds a table row in state `Requesting` or one for which there is no slot data yet loaded from the command station, the slot is now queried from the command station. If the slot is not IN_USE, it is occupied; if it is IN_USE it is checked that it was occupied by us.
+* When it finds a table row not in `Operation` that we think we have an occupied slot, we stop the loco and release the slot
+* If there is new data (speed, direction, functions) from the wiFRED, we propagate this info to the command station
+* If nothing else has to be done, we repeat the last speed if the last update was some time ago in order to prevent that the loco is purged from refresh by the command station
