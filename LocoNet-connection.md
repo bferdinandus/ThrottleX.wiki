@@ -9,7 +9,7 @@ We implement one thread for one connection that connects to the server and recei
 
 ```mermaid
 flowchart LR
-    [*]-->Connect
+    Start>Start]-->Connect
     Connect(Establish TCP connection to server)-- Success -->Identify(Find out command station type)
     Connect-- Failure -->Connect
     Identify-->Loco(Request slots for new switched on locos)
@@ -17,7 +17,6 @@ flowchart LR
     Loco-->Speed(Propagate new speed and direction from wiFRED to command station)
     Speed-->Loco
     end
-    Speed-- Error -->Connect
-    Loco-- Error -->Connect
+    Operation-- Error -->Connect
     Identify-- Error -->Connect
 ```
