@@ -8,7 +8,7 @@ In the easiest case this is just one connection to the [LbServer](https://locone
 We implement one thread for one connection that connects to the server and receives as well as processes all received data. This thread implements retries to connect.
 
 ```mermaid
-flowchart LR
+flowchart TD
     Start>Start]-->Connect
     Connect(Establish TCP connection to server)-- Success -->Identify(Find out command station type)
     Connect-- Failure -->Wait
@@ -28,7 +28,7 @@ During normal operation a second thread works. It iterates over the [loco table]
 * If nothing else has to be done, we repeat the last speed if the last update was some time ago in order to prevent that the loco is purged from refresh by the command station
 
 ```mermaid
-flowchart LR
+flowchart TD
     Start>Start]-->Inactive
     Inactive-->Loco(Request slots for
         new switched on locos)
