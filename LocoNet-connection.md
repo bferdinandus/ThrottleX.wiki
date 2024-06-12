@@ -30,10 +30,10 @@ During normal operation a second thread works. It iterates over the [loco table]
 ```mermaid
 flowchart TD
     Start>Start]-->Inactive
-    Inactive-->Loco(Request slots for
-        new switched on locos)
+    Inactive-->Operation
     subgraph Operation
-    Loco-->Off(Stop and release locos 
+    Loco(Request slots for
+        new switched on locos)-->Off(Stop and release locos 
         that are switched off)
     Off-->Speed(Propagate new speed and direction 
         from wiFRED to command station)
