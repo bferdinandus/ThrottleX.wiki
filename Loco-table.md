@@ -2,7 +2,7 @@
 
 A wiThrottle connection can own zero or more locos as requested from the device at runtime; wiFRED supports up to four, I recently played americaN where all wiFREDs had two locos under control (nice for shunting)
 
-If we have multiple LocoNet connections now it get's messy; we need basic support to run any one address on any sub set of LocoNet Connections. The strategy to decide the sub set is the undecided part here. Might be configured per loco or decided ad hoc by web operator or done automatically when transiting between command stations. If we can run on one connection for a starter, we have the mode of operation that we currently have with JMRI.
+If we have multiple [LocoNet connections](LocoNet-connection) now it get's messy; we need basic support to run any one address on any sub set of LocoNet Connections. The strategy to decide the sub set is the undecided part here. Might be configured per loco or decided ad hoc by web operator or done automatically when transiting between command stations. If we can run on one connection for a starter, we have the mode of operation that we currently have with JMRI.
 
 In the loco table happens concurrent access from several threads:
 - wiThrottle connections adds/removes entries
