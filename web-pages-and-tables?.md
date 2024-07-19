@@ -1,4 +1,5 @@
-overview page
+# pages:
+##  overview page
 - own address/port
 - lb server(s) address/port
 - wifred / locos in table (connected / disconnected)
@@ -7,14 +8,14 @@ overview page
 - LB version information
 - wifred message/update count
 
-wifred list view:
+## wifred list view page
 - name
 - uid or mac address
 - loco(s)
 - time since last message
 - total messages?
 
-wifred detail page?
+## wifred detail page?
 - name
 - uid
 - ip address
@@ -24,7 +25,7 @@ wifred detail page?
 - message healt?
 - locos
 
-loco detail page
+## loco detail page
 - wifred name / id
 - loco address
 - speed 
@@ -32,7 +33,7 @@ loco detail page
 - F0 - F28
 - last updated
 
-locotable
+## locotable
 - address
 - speed setting 14 28 128
 - speed
