@@ -7,8 +7,7 @@ overview page
 - LB version information
 - wifred message/update count
 
-
-wifred table:
+wifred list view:
 - name
 - uid or mac address
 - loco(s)
@@ -30,8 +29,12 @@ loco detail page
 - loco address
 - speed 
 - dir
-- F0 - F..
+- F0 - F28
 - last updated
 
 locotable
-- 
+- address
+- speed setting 14 28 128
+- speed
+- dir 
+- f0-f28
