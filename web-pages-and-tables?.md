@@ -1,4 +1,10 @@
 # pages:
+
+For the web-server we want to have an overview page and some detail pages / table-views 
+
+below some ideas on what pages /views can contain
+
+
 ##  overview page
 - own address/port
 - lb server(s) address/port
