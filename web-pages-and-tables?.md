@@ -8,7 +8,7 @@ below some ideas on what pages /views can contain
 ##  overview page
 - own addresses (wifi, ethernet)
 - per LocoNet connection:
-  * lb server(s) address/port
+  * LbServer address/port
   * LbServer version information
   * Command station type
   * ln message counts
@@ -49,3 +49,9 @@ below some ideas on what pages /views can contain
 - speed
 - dir 
 - f0-f28
+- which loconet connections (and slot ids)
+- which wiFRED
+
+## slot table (per LocoNet)
+- all information of the command station slot
+- maybe also slots that are not controlled by us but by other LocoNet devices, which is observable by us
