@@ -6,13 +6,17 @@ below some ideas on what pages /views can contain
 
 
 ##  overview page
-- own address/port
-- lb server(s) address/port
+- own addresses (wifi, ethernet)
+- per LocoNet connection:
+  * lb server(s) address/port
+  * LbServer version information
+  * Command station type
+  * ln message counts
+  * connection state
 - wifred / locos in table (connected / disconnected)
-- cpu load / mem usages / temperature /
-- ln message counts
-- LB version information
 - wifred message/update count
+- cpu load / mem usages / temperature /
+- web server utilization?
 
 ## wifred list view page
 - name
