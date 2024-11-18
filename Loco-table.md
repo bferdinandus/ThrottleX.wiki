@@ -21,7 +21,7 @@ stateDiagram-v2
     note right of config: Does configuration enable the loco for this LocoNet?
     config --> Inactive: on
     config --> Disabled: off
-    Inactive -> Requesting: loco is enabled (+)
+    Inactive --> Requesting: loco is enabled (+)
     note left of Requesting: requesting loco slot from command station
     Requesting --> Error: loco in use
     Requesting --> Error: timeout
