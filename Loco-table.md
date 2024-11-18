@@ -12,18 +12,26 @@ In the loco table happens concurrent access from several threads:
 
 # Live cycle of a table row
 
-An entry in the loco table has a life cycle that needs to be defined more in depth, visible as a state info over web.
+An entry in the loco table has one state for each LocoNet connection, visible as a state info over web:
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Requesting: wiFRED switched on
-    note left of Requesting: requesting loco from command station
-    Requesting --> Inactive: loco in use
-    Requesting --> Inactive: timeout
-    Requesting --> Operational: got slot data
-    Operational --> Inactive: wiFRED switched off
+    state config <<choice>>
+    [*] --> config: wiFRED switched on
+    note right of config: Does configuration enable the loco for this LocoNet?
+    config --> Inactive: on
+    config --> Disabled: off
+    Inactive -> Requesting: loco is enabled (+)
+    note left of Requesting: requesting loco slot from command station
+    Requesting --> Error: loco in use
+    Requesting --> Error: timeout
+    Requesting --> Operational: got slot data IN_USE
+    Operational --> Deactivating: wiFRED switched off (-)
+    Error --> Deactivating: wiFRED switched off (-)
     note left of Operational: now processing speed updates
-    Inactive --> Requesting: wiFRED switched on again
+    Deactivating --> Inactive: done releasing slot
+    Inactive --> Disabled: disable by GUI
+    Disabled --> Inactive: enable by GUI
 ```
 
 # Operations on the table rows
