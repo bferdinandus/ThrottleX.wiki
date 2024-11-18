@@ -19,10 +19,10 @@ stateDiagram-v2
     state config <<choice>>
     [*] --> config: wiFRED switched on
     note right of config: Does configuration enable the loco for this LocoNet?
-    config --> Inactive: on
-    config --> Disabled: off
+    config --> Inactive: [on]
+    config --> Disabled: [off]
     Inactive --> Requesting: loco is enabled (+)
-    note left of Requesting: requesting loco slot from command station
+    note left of Requesting: transient state while acquiring loco slot from command station
     Requesting --> Operational: got slot data IN_USE
     Requesting --> Error: loco in use
     Requesting --> Error: timeout
