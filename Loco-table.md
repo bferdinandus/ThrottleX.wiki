@@ -23,9 +23,9 @@ stateDiagram-v2
     config --> Disabled: off
     Inactive --> Requesting: loco is enabled (+)
     note left of Requesting: requesting loco slot from command station
+    Requesting --> Operational: got slot data IN_USE
     Requesting --> Error: loco in use
     Requesting --> Error: timeout
-    Requesting --> Operational: got slot data IN_USE
     Operational --> Deactivating: wiFRED switched off (-)
     Error --> Deactivating: wiFRED switched off (-)
     note left of Operational: now processing speed updates
