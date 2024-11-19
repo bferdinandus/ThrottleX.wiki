@@ -22,7 +22,7 @@ stateDiagram-v2
     config --> Inactive: [on]
     config --> Disabled: [off]
     Inactive --> Requesting: loco is enabled (+)
-    note left of Requesting: transient state while acquiring loco slot from command station
+    note left of Requesting: transient state while acquiring loco slot from command station (see activity diagram below)
     Requesting --> Operational: got slot data IN_USE
     Requesting --> Error: loco in use
     Requesting --> Error: timeout
@@ -62,6 +62,17 @@ sequenceDiagram
 	row-->>throttle: magic
 	throttle-->>fred: reply
 ```
+
+In state `Requesting` we need to do the following per LocoNet connection:
+
+```mermaid
+flowchart TB
+    loco_addr([send OPC_LOCO_ADDR])
+    * --> loco_addr
+    decision{slot status?}
+    loco_addr --> decision
+```
+
 
 ## Deleting a row
 
