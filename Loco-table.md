@@ -67,10 +67,21 @@ In state `Requesting` we need to do the following per LocoNet connection:
 
 ```mermaid
 flowchart TB
+    start@{ shape: circle, label: "Start" }
+    start --> loco_addr
     loco_addr([send OPC_LOCO_ADDR])
-    * --> loco_addr
-    decision{slot status?}
-    loco_addr --> decision
+    loco_addr --> stat
+    stat{status?}
+    stat-- IN_USE -->id1
+    id1{ID?}
+    id1-- IN_USE and not my ID -->stop 
+    id1-- IN_USE and my ID -->success
+    null_move([send OPC_MOVE_SLOTS "NULL_MOVE"])
+    write_slot([send OPC_WR_SL_DATA])
+
+
+    stop@{ shape: dbl-circ, label: "Error" }
+    success@{ shape: dbl-circ, label: "Success" }
 ```
 
 
