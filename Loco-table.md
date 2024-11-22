@@ -72,7 +72,6 @@ flowchart TB
 
     loco_addr([send OPC_LOCO_ADDR])
     loco_addr-- success --> stat
-    loco_adr-- failed -->stop
 
     stat{status?}
     stat-- IN_USE -->id1
@@ -84,7 +83,6 @@ flowchart TB
 
     null_move([send OPC_MOVE_SLOTS as NULL_MOVE])
     null_move-- success -->id2
-    null_move-- failed -->stop
 
     id2{ID?}
     id2-- not my ID -->write_slot
@@ -92,10 +90,13 @@ flowchart TB
 
     write_slot([send OPC_WR_SL_DATA])
     write_slot-- success -->success
-    write_slot-- failed -->stop
 
-    stop@{ shape: dbl-circ, label: "Error" }
     success@{ shape: dbl-circ, label: "Success" }
+
+    loco_addr-- failed -->stop
+    null_move-- failed -->stop
+    write_slot-- failed -->stop
+    stop@{ shape: dbl-circ, label: "Error" }
 ```
 
 
