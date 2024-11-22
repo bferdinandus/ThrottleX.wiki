@@ -71,12 +71,11 @@ flowchart TB
     start --> loco_addr
 
     loco_addr([send OPC_LOCO_ADDR])
-    note right of loco_addr: Request all information about a loco (slot) by address
     loco_addr== success ==> stat
 
     stat{status?}
     stat-- IN_USE -->id1
-    stat-- else -->null_move
+    stat== else ==>null_move
 
     id1{ID?}
     id1-- not my ID -->stop 
