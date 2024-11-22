@@ -64,7 +64,7 @@ sequenceDiagram
 ```
 
 In state `Requesting` we need to do the following per LocoNet connection. 
-The thick line is the use case of a loco that is acquire for the first time (not in use and has some other throttle ID stored in the slot):
+The thick line is the use case of a loco that is acquired for the first time (not in use and has some other throttle ID stored in the slot):
 
 ```mermaid
 flowchart TB
@@ -86,8 +86,8 @@ flowchart TB
     null_move== success ==>id2
 
     id2{ID?}
-    id2== not my ID ==>write_slot
     id2-- my ID -->success
+    id2== not my ID ==>write_slot
 
     write_slot([send OPC_WR_SL_DATA])
     write_slot== success ==>success
