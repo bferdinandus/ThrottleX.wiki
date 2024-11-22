@@ -86,8 +86,8 @@ flowchart TB
     null_move== success ==>id2
 
     id2{ID?}
-    id2-- my ID -->success
     id2== not my ID ==>write_slot
+    id2-- my ID -->success
 
     write_slot([send OPC_WR_SL_DATA])
     write_slot== success ==>success
