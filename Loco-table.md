@@ -79,8 +79,8 @@ flowchart TB
     stat-- IN_USE -->id1
 
     id1{ID?}
+    id1-- my ID -->success
     id1-- not my ID -->stop 
-    id1== my ID ==>success
 
     null_move([send OPC_MOVE_SLOTS as NULL_MOVE])
     null_move== success ==>id2
