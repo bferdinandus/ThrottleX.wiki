@@ -75,8 +75,8 @@ flowchart TB
     loco_addr== success ==> stat
 
     stat{status?}
-    stat-- IN_USE -->id1
     stat== else ==>null_move
+    stat-- IN_USE -->id1
 
     id1{ID?}
     id1-- not my ID -->stop 
