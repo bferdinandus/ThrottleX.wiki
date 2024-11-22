@@ -76,7 +76,7 @@ flowchart TB
     id1{ID?}
     id1-- IN_USE and not my ID -->stop 
     id1-- IN_USE and my ID -->success
-    null_move([send OPC_MOVE_SLOTS "NULL_MOVE"])
+    null_move([send OPC_MOVE_SLOTS as NULL_MOVE])
     write_slot([send OPC_WR_SL_DATA])
 
 
