@@ -44,6 +44,27 @@ flowchart TD
     Operation-- Error -->Inactive
 ```
 
+## Slot state machine
+
+The send thread maintains a state machine for each slot on its loconet. This memorizes our attempts to occupy a slot in order to control it from a wiThrottle client.
+
+
+```mermaid
+stateDiagram-v2
+    [*] --> Inactive
+    state Requesting <<choice>>
+    Inactive --> Requesting: loco is enabled (+)
+    Requesting --> Active: got slot data IN_USE
+    Requesting --> Occupied: loco in use
+    Requesting --> Failed: timeout or bad reply
+    Active --> Inactive: wiFRED switched off (-)
+    Failed --> Inactive: wiFRED switched off (-)
+    Occupied --> Inactive: wiFRED switched off (-)
+    note left of Active: now processing speed updates
+```
+
+
+
 ## Send thread requesting a slot
 
 When the loco table wants to control a loco but our slot state machine is in `Inactive`, we need to do the following. 
