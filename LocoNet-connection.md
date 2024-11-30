@@ -43,3 +43,44 @@ flowchart TD
     end
     Operation-- Error -->Inactive
 ```
+
+## Send thread requesting a slot
+
+When the loco table wants to control a loco but our slot state machine is in `Inactive`, we need to do the following. 
+The thick line is the use case of a loco that is acquired for the first time (not in use and has some other throttle ID stored in the slot):
+
+```mermaid
+flowchart TB
+    start@{ shape: circle, label: "Start" }
+    start --> loco_addr
+
+    loco_addr([send OPC_LOCO_ADDR])
+    loco_addr== success ==> stat
+
+    stat{status?}
+    stat== else ==>null_move
+    stat-- IN_USE -->id1
+
+    id1{ID?}
+    id1-- my ID ---->success
+
+    null_move([send OPC_MOVE_SLOTS as NULL_MOVE])
+    null_move== success ==>id2
+
+    id2{ID?}
+    id2-- my ID -->success
+    id2== not my ID ==>write_slot
+
+    write_slot([send OPC_WR_SL_DATA])
+    write_slot== success ==>success
+
+    success@{ shape: dbl-circ, label: "Success" }
+
+    loco_addr-- failed -->stop
+    null_move-- failed -->stop
+    write_slot-- failed -->stop
+    stop@{ shape: dbl-circ, label: "Error" }
+
+    id1-- not my ID ---->occupied
+    occupied@{ shape: dbl-circ, label: "Occupied" }
+```
