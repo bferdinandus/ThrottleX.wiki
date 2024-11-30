@@ -60,7 +60,6 @@ stateDiagram-v2
     Active --> Inactive: wiFRED switched off (-)
     Failed --> Inactive: wiFRED switched off (-)
     Occupied --> Inactive: wiFRED switched off (-)
-    note left of Active: now processing speed updates
 ```
 
 
