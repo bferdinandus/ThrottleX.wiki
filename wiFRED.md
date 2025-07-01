@@ -10,8 +10,8 @@ stateDiagram-v2
 	classDef Pine stroke-width:1px,stroke-dasharray:none,stroke:#254336,fill:#27654A,color:#FFFFFF;
 	[*] --> STARTUP
 	class STARTUP Pine
-	STARTUP --> InitialKeys
 	state InitialKeys <<choice>>
+	STARTUP --> InitialKeys
 	
 	InitialKeys --> WAIT_ON_RED_KEY: [ESTOP]
 	WAIT_ON_RED_KEY --> CONNECTING: [!ESTOP]
