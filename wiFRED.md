@@ -7,8 +7,8 @@ There is a main state maschine that covers wifi and server connection, shutdown 
 
 ```mermaid
 stateDiagram-v2
-	[*] --> STARTUP
-	STARTUP --> InitialKeys
+	[*] ==> STARTUP
+	STARTUP ==> InitialKeys
 	state InitialKeys <<choice>>
 	
 	InitialKeys --> WAIT_ON_RED_KEY: [ESTOP]
@@ -22,20 +22,19 @@ stateDiagram-v2
 	WAIT_ON_YELLOW_KEY --> CONFIG_AP: after 5s
 	CONNECTING --> CONFIG_AP: after 60s
 	
-	InitialKeys --> CONNECTING: else
+	InitialKeys ==> CONNECTING: else
 	CONNECTING: CONNECTING
 	CONNECTING: entry/initWifiSTA
 
-	CONNECTING --> CheckF0: [Wifi connected]
+	CONNECTING ==> CheckF0: [Wifi connected]
 	state CheckF0 <<choice>>
 
 	CheckF0 --> WAIT_ON_F0_KEY: [F0]
-	WAIT_ON_F0_KEY --> CONNECTED: [!F0]
 	WAIT_ON_F0_KEY --> CONFIG_STATION: after 5s
+	WAIT_ON_F0_KEY --> CONNECTED: [!F0]
 	
-	CheckF0 --> CONNECTED: [!F0]
+	CheckF0 ==> CONNECTED: [!F0]
 	CONNECTED: CONNECTED
 	CONNECTED: entry/broadcastUDP
 	CONNECTED: do/locoConnect
-	
 ```
