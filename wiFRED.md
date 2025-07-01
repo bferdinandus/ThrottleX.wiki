@@ -4,23 +4,20 @@ State Maschine
 
 There is a main state maschine that covers wifi and server connection, shutdown and boot up options:
 
-stateDiagram-v2
-    [*] --> STARTUP
-    
-    STARTUP --> WAIT_ON_RED_KEY: [ESTOP]
-    WAIT_ON_RED_KEY --> CONNECTING: [!ESTOP]
-    WAIT_ON_RED_KEY --> release_red_key: after 5s
-    release_red_key --> []: [!ESTOP]
-    
-    STARTUP --> WAIT_ON_YELLOW_KEY: [SHIFT]
-    WAIT_ON_YELLOW_KEY --> CONNECTING: [!SHIFT]
-    WAIT_ON_YELLOW_KEY --> CONFIG_AP: after 5s
-    
-    CONNECTING: CONNECTING
-    CONNECTING: entry/initWifiSTA
 
+```mermaid
+stateDiagram-v2
+	[*] --> STARTUP
+	
+	STARTUP --> WAIT_ON_RED_KEY: [ESTOP]
+	WAIT_ON_RED_KEY --> CONNECTING: [!ESTOP]
+	WAIT_ON_RED_KEY --> release_red_key: after 5s
+	release_red_key --> []: [!ESTOP]
+	
+	STARTUP --> WAIT_ON_YELLOW_KEY: [SHIFT]
+	WAIT_ON_YELLOW_KEY --> CONNECTING: [!SHIFT]
+	WAIT_ON_YELLOW_KEY --> CONFIG_AP: after 5s
 	
 	CONNECTING: CONNECTING
 	CONNECTING: entry/initWifiSTA
-
-
+```
