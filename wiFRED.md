@@ -91,7 +91,8 @@ stateDiagram-v2
 	
 	LOWPOWER: LOWPOWER
 	LOWPOWER: do/ESP.deepSleep(0)
-	LOWPOWER --> [*]: [!allLocosInactive]/ESP.restart
+	LOWPOWER: exit/ESP.restart
+	LOWPOWER --> [*]: [!allLocosInactive]
 	
 	CONFIG_STATION --> STARTUP: [wifi_disconnected]
 ```
