@@ -7,16 +7,20 @@ There is a main state maschine that covers wifi and server connection, shutdown 
 
 ```mermaid
 stateDiagram-v2
-	classDef Pine stroke-width:1px,stroke-dasharray:none,stroke:#254336,fill:#27654A,color:#FFFFFF;
+	classDef NominalPath stroke-width:1px,stroke-dasharray:none,stroke:#254336,fill:#27654A,color:#FFFFFF;
 	[*] --> STARTUP
-	class STARTUP Pine
+	class STARTUP NominalPath
 	state InitialKeys <<choice>>
+	class InitialKeys NominalPath
 	STARTUP --> InitialKeys
 	
 	InitialKeys --> WAIT_ON_RED_KEY: [ESTOP]
 	WAIT_ON_RED_KEY --> CONNECTING: [!ESTOP]
-	WAIT_ON_RED_KEY --> release_red_key: after 5s
-	release_red_key --> [*]: [!ESTOP]
+	WAIT_ON_RED_KEY --> wait_release_red_key: after 5s
+	wait_release_red_key: wait_release_red_key
+	wait_release_red_key: entry/deleteAllConfig
+	wait_release_red_key: exit/ESP.restart
+	wait_release_red_key --> [*]: [!ESTOP]
 	
 	InitialKeys --> WAIT_ON_YELLOW_KEY: [SHIFT]
 	WAIT_ON_YELLOW_KEY --> CONNECTING: [!SHIFT]
@@ -27,9 +31,11 @@ stateDiagram-v2
 	InitialKeys --> CONNECTING: else
 	CONNECTING: CONNECTING
 	CONNECTING: entry/initWifiSTA
+	class CONNECTING NominalPath
 
-	CONNECTING --> CheckF0: [Wifi connected]
 	state CheckF0 <<choice>>
+	class CheckF0 NominalPath
+	CONNECTING --> CheckF0: [Wifi connected]
 
 	CheckF0 --> WAIT_ON_F0_KEY: [F0]
 	WAIT_ON_F0_KEY --> CONNECTED: [!F0]
@@ -39,4 +45,12 @@ stateDiagram-v2
 	CONNECTED: CONNECTED
 	CONNECTED: entry/broadcastUDP
 	CONNECTED: do/locoConnect
+	class CONNECTED NominalPath
+	CONNECTED --> STARTUP: [wifi disconnected]
+	CONNECTED --> CONFIG_STATION_WAIT: after 60s
+	
+	CONNECTED --> LOCO_CONNECTING: Server_connected
+	LOCO_CONNECTING: LOCO_CONNECTING
+	LOCO_CONNECTING: do/locoRegister
+	class LOCO_CONNECTING NominalPath
 ```
