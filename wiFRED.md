@@ -47,37 +47,39 @@ stateDiagram-v2
 	CONNECTED: entry/broadcastUDP
 	CONNECTED: do/locoConnect
 	class CONNECTED NominalPath
-	CONNECTED --> STARTUP: [wifi disconnected]
+	CONNECTED --> STARTUP: [wifi_disconnected]
 	CONNECTED --> CONFIG_STATION_WAITING: after 60s
 	
 	CONNECTED --> LOCO_CONNECTING: Server_connected
 	LOCO_CONNECTING: LOCO_CONNECTING
 	LOCO_CONNECTING: do/locoRegister
 	class LOCO_CONNECTING NominalPath
-	LOCO_CONNECTING --> STARTUP: [wifi disconnected]
-	LOCO_CONNECTING --> CONNECTED: Server_disconnected
+	LOCO_CONNECTING --> STARTUP: [wifi_disconnected]
+	LOCO_CONNECTING --> CONNECTED: [server_disconnected]
 	LOCO_CONNECTING --> CONFIG_STATION_WAITING: after 10s
 	
 	LOCO_CONNECTING --> STATE_LOCO_WAITFORTIMEOUT: received "VN2.0"
 	STATE_LOCO_WAITFORTIMEOUT: STATE_LOCO_WAITFORTIMEOUT
 	STATE_LOCO_WAITFORTIMEOUT: do/timeoutReceived
 	class STATE_LOCO_WAITFORTIMEOUT NominalPath
-	STATE_LOCO_WAITFORTIMEOUT --> STARTUP: [wifi disconnected]
+	STATE_LOCO_WAITFORTIMEOUT --> STARTUP: [wifi_disconnected]
 	
 	STATE_LOCO_WAITFORTIMEOUT --> LOCO_ONLINE: received "*"
 	STATE_LOCO_WAITFORTIMEOUT --> LOCO_ONLINE: after 1s
-	STATE_LOCO_WAITFORTIMEOUT --> STARTUP: [wifi disconnected]
+	STATE_LOCO_WAITFORTIMEOUT --> STARTUP: [wifi_disconnected]
 	
 	CONFIG_STATION_WAITING: CONFIG_STATION_WAITING
 	CONFIG_STATION_WAITING: entry/initWiFiConfigSTA
 	CONFIG_STATION_WAITING: exit/shutdownWiFiConfigSTA
 	CONFIG_STATION_WAITING --> LOCO_ONLINE: after 120s
-	CONFIG_STATION_WAITING --> STARTUP: [wifi disconnected]/initWifiAP
+	CONFIG_STATION_WAITING --> STARTUP: [wifi_disconnected]/initWifiAP
 	
 	LOCO_ONLINE: LOCO_ONLINE
 	LOCO_ONLINE: do/locoHandler
 	class LOCO_ONLINE NominalPath
 	LOCO_ONLINE --> LOCOS_OFF: [allLocosInactive]
+	LOCO_ONLINE --> CONNECTED: [server_disconnected && !emptyBattery]
+	LOCO_ONLINE --> LOWPOWER_WAITING: [emptyBattery || now - lastActivity > 3min]
 	
 	LOCOS_OFF: LOCOS_OFF
 	class LOCOS_OFF NominalPath
@@ -91,5 +93,5 @@ stateDiagram-v2
 	LOWPOWER: do/ESP.deepSleep(0)
 	LOWPOWER --> [*]: [!allLocosInactive]/ESP.restart
 	
-	CONFIG_STATION --> STARTUP: [wifi disconnected]
+	CONFIG_STATION --> STARTUP: [wifi_disconnected]
 ```
