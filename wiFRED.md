@@ -4,7 +4,6 @@ wiFRED is the main expected client. So I am writing down some stuff that I learn
 
 There is a main state maschine that covers wifi and server connection, shutdown and boot up options:
 
-
 ```mermaid
 stateDiagram-v2
 	classDef NominalPath stroke-width:1px,stroke-dasharray:none,stroke:#254336,fill:#27654A,color:#FFFFFF;
@@ -27,6 +26,8 @@ stateDiagram-v2
 
 	WAIT_ON_YELLOW_KEY --> CONFIG_AP: after 5s
 	CONNECTING --> CONFIG_AP: after 60s
+	CONFIG_AP: CONFIG_AP
+	CONFIG_AP: entry/initWiFiAP
 	
 	InitialKeys --> CONNECTING: else
 	CONNECTING: CONNECTING
@@ -66,13 +67,29 @@ stateDiagram-v2
 	STATE_LOCO_WAITFORTIMEOUT --> LOCO_ONLINE: received "*"
 	STATE_LOCO_WAITFORTIMEOUT --> LOCO_ONLINE: after 1s
 	STATE_LOCO_WAITFORTIMEOUT --> STARTUP: [wifi disconnected]
-	class LOCO_ONLINE NominalPath
 	
 	CONFIG_STATION_WAITING: CONFIG_STATION_WAITING
 	CONFIG_STATION_WAITING: entry/initWiFiConfigSTA
 	CONFIG_STATION_WAITING: exit/shutdownWiFiConfigSTA
 	CONFIG_STATION_WAITING --> LOCO_ONLINE: after 120s
 	CONFIG_STATION_WAITING --> STARTUP: [wifi disconnected]/initWifiAP
+	
+	LOCO_ONLINE: LOCO_ONLINE
+	LOCO_ONLINE: do/locoHandler
+	class LOCO_ONLINE NominalPath
+	LOCO_ONLINE --> LOCOS_OFF: [allLocosInactive]
+	
+	LOCOS_OFF: LOCOS_OFF
+	class LOCOS_OFF NominalPath
+	LOCOS_OFF --> LOWPOWER_WAITING: after 6s/locoDisconnect
+	LOCOS_OFF --> LOCO_ONLINE: [!allLocosInactive]
+	
+	LOWPOWER_WAITING --> LOCO_ONLINE: [!allLocosInactive && !lowBattery && !emptyBattery]
+	LOWPOWER_WAITING --> LOWPOWER: after 100ms/shutdownWiFiSTA
+	
+	LOWPOWER: LOWPOWER
+	LOWPOWER: do/ESP.deepSleep(0)
+	LOWPOWER --> [*]: [!allLocosInactive]/ESP.restart
 	
 	CONFIG_STATION --> STARTUP: [wifi disconnected]
 ```
