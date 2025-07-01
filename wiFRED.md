@@ -1,6 +1,6 @@
 wiFRED is the main expected client. So I am writing down some stuff that I learnt when examining the source code, both improving compatibility with ThrottleX as well as using it as a basis for [wiBauchladen](https://gitlab.com/fsmd/electronics/wibauchladen).
 
-State Maschine
+### State Maschine
 
 There is a main state maschine that covers wifi and server connection, shutdown and boot up options:
 
@@ -47,7 +47,7 @@ stateDiagram-v2
 	CONNECTED: do/locoConnect
 	class CONNECTED NominalPath
 	CONNECTED --> STARTUP: [wifi disconnected]
-	CONNECTED --> CONFIG_STATION_WAIT: after 60s
+	CONNECTED --> CONFIG_STATION_WAITING: after 60s
 	
 	CONNECTED --> LOCO_CONNECTING: Server_connected
 	LOCO_CONNECTING: LOCO_CONNECTING
@@ -55,11 +55,20 @@ stateDiagram-v2
 	class LOCO_CONNECTING NominalPath
 	LOCO_CONNECTING --> STARTUP: [wifi disconnected]
 	LOCO_CONNECTING --> CONNECTED: Server_disconnected
+	LOCO_CONNECTING --> CONFIG_STATION_WAITING: after 10s
 	
 	LOCO_CONNECTING --> STATE_LOCO_WAITFORTIMEOUT: received "VN2.0"
 	STATE_LOCO_WAITFORTIMEOUT: STATE_LOCO_WAITFORTIMEOUT
 	STATE_LOCO_WAITFORTIMEOUT: do/timeoutReceived
+	class STATE_LOCO_WAITFORTIMEOUT NominalPath
 	STATE_LOCO_WAITFORTIMEOUT --> STARTUP: [wifi disconnected]
 	
 	STATE_LOCO_WAITFORTIMEOUT --> LOCO_ONLINE: received "*"
+	class LOCO_ONLINE NominalPath
+	
+	CONFIG_STATION_WAITING: CONFIG_STATION_WAITING
+	CONFIG_STATION_WAITING: entry/initWiFiConfigSTA
+	CONFIG_STATION_WAITING: exit/shutdownWiFiConfigSTA
+	CONFIG_STATION_WAITING --> LOCO_ONLINE: after 120s
+	
 ```
