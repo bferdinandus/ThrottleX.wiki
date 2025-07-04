@@ -3,3 +3,5 @@
 
 * give the user a battery almost empty warning by using this page: http://10.2.0.105/flashred.html?count=2
   Maybe flash 2 times every minute, or make this configurable
+
+* log per wifred the battery voltage while it was connected, and keep the info when the client disconnects
